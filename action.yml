@@ -1,0 +1,28 @@
+name: Ferrun Cache
+description: File-level directory cache for Ferrun runners.
+
+inputs:
+  path:
+    description: Newline-separated paths or glob patterns to restore and save. Prefix a pattern with ! to exclude it.
+    required: true
+  name:
+    description: Cache name. Ferrun updates this entry as files change.
+    required: true
+  save-always:
+    description: Save after the job even if a step fails.
+    required: false
+    default: 'false'
+  fail-on-miss:
+    description: Fail the step on a cache miss.
+    required: false
+    default: 'false'
+
+outputs:
+  cache-hit:
+    description: "'true' if Ferrun restored a cache entry; otherwise empty."
+  cache-revision:
+    description: Numeric ID of the restored entry; empty on a miss.
+
+runs:
+  using: node24
+  main: index.js
